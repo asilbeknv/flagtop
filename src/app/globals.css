@@ -27,12 +27,28 @@
   40%, 80% { transform: translateX(5px); }
 }
 
+:root {
+  /* Telegram sets --tg-viewport-stable-height inside the Mini App. */
+  --app-height: var(--tg-viewport-stable-height, 100dvh);
+}
+
 html, body {
   background: var(--color-canvas);
   color: var(--color-ink);
   -webkit-tap-highlight-color: transparent;
-  overscroll-behavior-y: none;
+  height: var(--app-height);
+  max-height: var(--app-height);
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+/* Document scroll is unreliable in the Telegram WebView, so the page scrolls here. */
+.app-scroll {
+  height: var(--app-height);
   overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
 }
 
 button { cursor: pointer; }

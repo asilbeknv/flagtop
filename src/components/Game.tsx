@@ -4,7 +4,7 @@ import { Check, Delete, Flame, Loader2, RotateCcw, Timer, Trophy, X } from "luci
 import { useCallback, useEffect, useRef, useState } from "react";
 import { continentNames, modeNames, type TKey } from "@/i18n";
 import { api, ClientApiError, errorKey } from "@/lib/api-client";
-import { bindBackButton } from "@/lib/telegram-client";
+import { bindBackButton, scrollAppToTop } from "@/lib/telegram-client";
 import type { AnswerResponse, FinishedGame, GameState, PublicOption, WordPuzzle } from "@/lib/types";
 import { useApp } from "./context";
 import { LanguageSwitch } from "./HomeScreen";
@@ -43,7 +43,7 @@ export function Game({
       setQuit(false);
       feedback("finish");
       onFinished();
-      window.scrollTo(0, 0);
+      scrollAppToTop();
     },
     [feedback, onFinished],
   );
@@ -187,7 +187,7 @@ export function Game({
   const timeUp = timed && left === 0;
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-lg flex-col gap-4 px-4 pt-4 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+    <main className="mx-auto flex min-h-[var(--app-height)] max-w-lg flex-col gap-4 px-4 pt-4 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
       <header className="flex items-center gap-2">
         <button type="button" aria-label={t("leave")} onClick={() => setQuit(true)} className="rounded-full border border-line bg-white p-2">
           <X size={18} />

@@ -26,6 +26,14 @@ export function initTelegram(): string | null {
   attempt(() => miniApp.setHeaderColor("#f5f6fa"));
   attempt(() => miniApp.setBgColor("#f5f6fa"));
   attempt(() => viewport.expand());
+  void viewport
+    .safeMount()
+    .then((mounted) => {
+      if (!mounted.ok) return;
+      attempt(() => viewport.bindCssVars());
+      attempt(() => viewport.expand());
+    })
+    .catch(() => {});
   attempt(() => {
     if (swipeBehavior.isSupported()) {
       swipeBehavior.mount();
@@ -51,6 +59,13 @@ export function bindBackButton(handler: (() => void) | null): () => void {
     off();
     attempt(() => backButton.hide());
   };
+}
+
+/** Scrolls the Mini App shell. Falls back to the window outside the app layout. */
+export function scrollAppToTop() {
+  const root = document.getElementById("app-scroll");
+  if (root) root.scrollTo(0, 0);
+  window.scrollTo(0, 0);
 }
 
 export function haptic(kind: "success" | "error" | "tap") {
