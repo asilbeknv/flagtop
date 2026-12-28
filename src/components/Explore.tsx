@@ -3,6 +3,7 @@
 import { ArrowLeft, Globe2, Hash, Languages, MapPin, Search, X } from "lucide-react";
 import { useMemo, useState } from "react";
 import { continentNames } from "@/i18n";
+import { scrollAppToTop } from "@/lib/telegram-client";
 import { CONTINENTS, type Continent, type Country } from "@/lib/types";
 import { useApp } from "./context";
 import { Button, Card, cx, Flag } from "./ui";
@@ -119,7 +120,7 @@ export function Explore({ selected, onSelect }: { selected: Country | null; onSe
                 type="button"
                 onClick={() => {
                   onSelect(c);
-                  window.scrollTo(0, 0);
+                  scrollAppToTop();
                 }}
                 className="flex w-full items-center gap-3.5 rounded-3xl border border-line bg-white p-3 text-left transition hover:border-brand/40 active:scale-[0.99]"
               >

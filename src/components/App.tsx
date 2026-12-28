@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { translate, type TKey } from "@/i18n";
 import { api, ClientApiError, errorKey, setInitData } from "@/lib/api-client";
 import { playSound } from "@/lib/sound";
-import { bindBackButton, haptic, initTelegram } from "@/lib/telegram-client";
+import { bindBackButton, haptic, initTelegram, scrollAppToTop } from "@/lib/telegram-client";
 import type { Country, Difficulty, GameMode, GameState, Language, Progress, User } from "@/lib/types";
 import { AppContext, type AppContextValue, type Tab } from "./context";
 import { Explore } from "./Explore";
@@ -88,7 +88,7 @@ export function App() {
   const go = useCallback((next: Tab) => {
     setTab(next);
     setCountry(null);
-    window.scrollTo(0, 0);
+    scrollAppToTop();
   }, []);
 
   const updateSettings = useCallback<AppContextValue["updateSettings"]>(
@@ -109,7 +109,7 @@ export function App() {
     try {
       const state = await api<GameState>("/api/games", "POST", { mode, difficulty });
       setGame(state);
-      window.scrollTo(0, 0);
+      scrollAppToTop();
     } catch (e) {
       setToast(errorKey(e));
     } finally {
@@ -154,7 +154,7 @@ export function App() {
 
   if (status !== "ready" || !value) {
     return (
-      <main className="mx-auto flex min-h-dvh max-w-md flex-col items-center justify-center gap-4 p-8 text-center">
+      <main className="mx-auto flex min-h-[var(--app-height)] max-w-md flex-col items-center justify-center gap-4 p-8 text-center">
         <Logo size={64} />
         <h1 className="text-2xl font-extrabold">FlagTop</h1>
         {status === "loading" && (
@@ -191,7 +191,7 @@ export function App() {
 
   return (
     <AppContext.Provider value={value}>
-      <div className="mx-auto min-h-dvh max-w-3xl">
+      <div className="mx-auto min-h-[var(--app-height)] max-w-3xl">
         {game ? (
           <Game
             key={game.id}
@@ -200,7 +200,7 @@ export function App() {
             onExit={() => {
               setGame(null);
               void refreshProgress();
-              window.scrollTo(0, 0);
+              scrollAppToTop();
             }}
             onHome={() => {
               setGame(null);
@@ -209,7 +209,7 @@ export function App() {
           />
         ) : (
           <>
-            <main key={tab} className="animate-rise overflow-x-hidden px-4 pt-5 pb-28 sm:px-6">
+            <main key={tab} className="animate-rise overflow-x-clip px-4 pt-5 pb-28 sm:px-6">
               {tab === "home" && <HomeScreen />}
               {tab === "flags" && <Explore selected={country} onSelect={setCountry} />}
               {tab === "play" && <PlayScreen />}
