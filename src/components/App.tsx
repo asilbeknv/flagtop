@@ -209,7 +209,7 @@ export function App() {
           />
         ) : (
           <>
-            <main key={tab} className="animate-rise px-4 pt-5 pb-28 sm:px-6">
+            <main key={tab} className="animate-rise overflow-x-hidden px-4 pt-5 pb-28 sm:px-6">
               {tab === "home" && <HomeScreen />}
               {tab === "flags" && <Explore selected={country} onSelect={setCountry} />}
               {tab === "play" && <PlayScreen />}

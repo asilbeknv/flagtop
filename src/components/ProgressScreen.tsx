@@ -25,8 +25,16 @@ export function ProgressScreen() {
     return byDate.get(date) ?? { date, games: 0, score: 0 };
   });
   const peak = Math.max(1, ...days.map((d) => d.games));
-  const locale = lang === "uz" ? "uz-UZ" : "en-GB";
-  const fmt = new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  const fmt = (iso: string) => {
+    const d = new Date(iso);
+    const months =
+      lang === "uz"
+        ? ["yan", "fev", "mar", "apr", "may", "iyn", "iyl", "avg", "sen", "okt", "noy", "dek"]
+        : ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const hh = String(d.getHours()).padStart(2, "0");
+    const mm = String(d.getMinutes()).padStart(2, "0");
+    return `${d.getDate()} ${months[d.getMonth()]}, ${hh}:${mm}`;
+  };
 
   return (
     <div className="space-y-5">
@@ -106,7 +114,7 @@ export function ProgressScreen() {
                 <div className="min-w-0 flex-1">
                   <p className="truncate font-semibold">{modeNames[r.game_mode]?.[lang] ?? r.game_mode}</p>
                   <p className="text-xs text-muted">
-                    {difficultyNames[r.difficulty]?.[lang]} · {fmt.format(new Date(r.created_at))}
+                    {difficultyNames[r.difficulty]?.[lang]} · {fmt(r.created_at)}
                   </p>
                 </div>
                 <div className="text-right">

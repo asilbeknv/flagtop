@@ -27,7 +27,7 @@ const en = {
   capital: "Capital",
   continent: "Continent",
   isoCode: "ISO code",
-  otherName: "Uzbek name",
+  otherName: "Local name",
   back: "Back",
   difficulty: "Difficulty",
   start: "Start",

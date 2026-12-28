@@ -29,10 +29,16 @@ export function Explore({ selected, onSelect }: { selected: Country | null; onSe
         (c) =>
           !q ||
           [c.name_uz, c.name_en, c.capital_uz, c.capital_en].some((v) => searchKey(v).includes(q)) ||
-          c.iso_code_2.toLowerCase() === q ||
-          c.iso_code_3.toLowerCase() === q,
+          c.iso_code_2.toLowerCase().startsWith(q) ||
+          c.iso_code_3.toLowerCase().startsWith(q),
       )
-      .sort((a, b) => countryName(a).localeCompare(countryName(b), lang));
+      .sort((a, b) => {
+        if (q) {
+          const exact = (c: Country) => (c.iso_code_2.toLowerCase() === q || c.iso_code_3.toLowerCase() === q ? 0 : 1);
+          if (exact(a) !== exact(b)) return exact(a) - exact(b);
+        }
+        return countryName(a).localeCompare(countryName(b), lang);
+      });
   }, [countries, query, continent, countryName, lang]);
 
   if (selected) {
@@ -106,7 +112,7 @@ export function Explore({ selected, onSelect }: { selected: Country | null; onSe
       {list.length === 0 ? (
         <p className="py-12 text-center text-muted">{t("noResults")}</p>
       ) : (
-        <ul className="grid gap-3 sm:grid-cols-2">
+        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           {list.map((c) => (
             <li key={c.id}>
               <button
